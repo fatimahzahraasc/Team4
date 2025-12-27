@@ -1,0 +1,260 @@
+[gd_scene load_steps=19 format=4 uid="uid://dhcpt1kt8cs0g"]
+
+[ext_resource type="Texture2D" uid="uid://drct3jh0k5dxm" path="res://خلفية ثلجية.jpg" id="1_2cqfq"]
+[ext_resource type="PackedScene" uid="uid://8st4scqt06l8" path="res://components/player/player.tscn" id="2_7yl00"]
+[ext_resource type="PackedScene" uid="uid://jnrusvm3gric" path="res://spaces/background.tscn" id="2_tb5a2"]
+[ext_resource type="PackedScene" uid="uid://cswheshouik14" path="res://rules_goals/game_logic.tscn" id="3_xbkvd"]
+[ext_resource type="PackedScene" uid="uid://danlrmsfmsros" path="res://spaces/tilemap.tscn" id="3_yfnmv"]
+[ext_resource type="PackedScene" uid="uid://dthyncc3spfks" path="res://spaces/dangerzone.tscn" id="4_2mg6t"]
+[ext_resource type="PackedScene" uid="uid://coq6d3u6wnvs2" path="res://components/platform/platform.tscn" id="4_gd51l"]
+[ext_resource type="PackedScene" uid="uid://daf24t18h3n5e" path="res://components/coin/coin.tscn" id="5_u7hr5"]
+[ext_resource type="PackedScene" uid="uid://jt80gv02u4f2" path="res://hud.tscn" id="6_mp7wy"]
+[ext_resource type="Texture2D" uid="uid://b8c1uog8ydimy" path="res://المكافئة للبطريق.png" id="7_074og"]
+[ext_resource type="PackedScene" uid="uid://dbaal2g7b8ub0" path="res://components/enemy/storyvore_enemy.tscn" id="9_l6smt"]
+[ext_resource type="SpriteFrames" uid="uid://c2wpvtw1stuyq" path="res://components/player/spriteframes-inkdrinker-red.tres" id="9_qmofe"]
+[ext_resource type="PackedScene" uid="uid://beuisy5yrw0bq" path="res://components/flag/flag.tscn" id="12_dkbog"]
+[ext_resource type="Texture2D" uid="uid://dppoagx5v3i11" path="res://بطريق.png" id="12_yaehf"]
+[ext_resource type="Script" uid="uid://boqbxvbja884q" path="res://scripts/multiplayer_camera.gd" id="13_0d2mj"]
+[ext_resource type="Texture2D" uid="uid://f001jy6qrrp4" path="res://البيت الثلجي.png" id="17_074og"]
+[ext_resource type="Texture2D" uid="uid://cimcn1o8xwyto" path="res://download1.png" id="17_yaehf"]
+[ext_resource type="Texture2D" uid="uid://dv16oxl1rv31e" path="res://النهاية لوحة.png" id="18_cegan"]
+
+[node name="Main" type="Node2D"]
+
+[node name="خلفيةثلجية" type="Sprite2D" parent="."]
+position = Vector2(4831.4995, -135)
+scale = Vector2(13.729168, 6.339109)
+texture = ExtResource("1_2cqfq")
+
+[node name="GameLogic" parent="." instance=ExtResource("3_xbkvd")]
+win_by_collecting_coins = true
+win_by_reaching_flag = true
+
+[node name="Background" parent="." instance=ExtResource("2_tb5a2")]
+tint = Color(0.5686275, 0.56078434, 0.8784314, 0)
+
+[node name="Dangerzone" parent="." instance=ExtResource("4_2mg6t")]
+position = Vector2(3072, 1216)
+
+[node name="TileMap" parent="." instance=ExtResource("3_yfnmv")]
+modulate = Color(0.050980393, 0.37254903, 1, 0.73333335)
+position = Vector2(6, 0)
+tile_map_data = PackedByteArray("AAAeAAUAAAAAAAAAAAAeAAcAAAAAAAAAAAAdAAYAAAAAAAAAAAAeAAYAAAAAAAAAAAAfAAQAAAAAAAAAAAAhAAQAAAAAAAAAAAAhAAUAAAAAAAAAAAAgAAUAAAAAAAAAAAAfAAUAAAAAAAAAAAAfAAYAAAAAAAAAAAAgAAYAAAAAAAAAAAAhAAYAAAAAAAAAAAAhAAcAAAAAAAAAAAAgAAcAAAAAAAAAAAAfAAcAAAAAAAAAAAAcAAcAAAAAAAAAAAAdAAcAAAAAAAAAAAADAAYAAAAAAAAAAAADAAcAAAAAAAAAAAAEAAUAAAACAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAAAAAAAAAAFAAUAAAACAAAAAAAFAAcAAAAAAAAAAAAGAAUAAAACAAAAAAAGAAYAAAAAAAAAAAAHAAUAAAACAAAAAAAHAAYAAAAAAAAAAAAHAAcAAAAAAAAAAAAIAAUAAAACAAAAAAAIAAYAAAAAAAAAAAAIAAcAAAAAAAAAAAAJAAYAAAAAAAAAAAAJAAcAAAAAAAAAAAAKAAUAAAACAAAAAAAKAAYAAAAGAAEAAAAKAAcAAAAAAAAAAAALAAYAAAAEAAAAAAALAAcAAAAAAAAAAAAMAAYAAAAEAAAAAAAMAAcAAAAAAAAAAAANAAYAAAAEAAAAAAANAAcAAAAAAAAAAAAOAAUAAAAEAAAAAAAOAAYAAAAFAAEAAAAOAAcAAAAAAAAAAAAPAAUAAAAEAAAAAAAPAAcAAAAAAAAAAAAQAAUAAAAEAAAAAAAQAAYAAAAAAAAAAAARAAUAAAAEAAAAAAARAAcAAAAAAAAAAAASAAUAAAAEAAAAAAASAAYAAAAAAAAAAAASAAcAAAAAAAAAAAATAAUAAAAEAAAAAAATAAYAAAAAAAAAAAATAAcAAAAAAAAAAAAUAAUAAAAEAAAAAAAUAAcAAAAAAAAAAAAQAAcAAAAAAAAAAAARAAYAAAAAAAAAAAAPAAYAAAAAAAAAAAAUAAYAAAAAAAAAAAACAAYAAAAAAAAAAAABAAYAAAAAAAAAAAAAAAYAAAAAAAAAAAAFAAYAAAAAAAAAAAAGAAcAAAAAAAAAAAACAAcAAAAAAAAAAAABAAcAAAAAAAAAAAAAAAcAAAAAAAAAAAAJAAUAAAACAAAAAAADAAUAAAACAAAAAAACAAUAAAACAAAAAAABAAUAAAACAAAAAAAAAAUAAAACAAAAAAAdAAUAAAABAAIAAAAcAAYAAAABAAIAAAAcAAUAAAADAAEAAAAdAAQAAAADAAEAAAAeAAQAAAABAAEAAAAeAAMAAAADAAEAAAAfAAMAAAACAAAAAAAhAAMAAAACAAAAAAAgAAMAAAACAAAAAAAgAAQAAAAAAAAAAAAUAAgAAAAAAAAAAAATAAgAAAAAAAAAAAASAAgAAAAAAAAAAAARAAgAAAAAAAAAAAAQAAgAAAAAAAAAAAAPAAgAAAAAAAAAAAAOAAgAAAAAAAAAAAANAAgAAAAAAAAAAAAMAAgAAAAAAAAAAAAKAAgAAAAAAAAAAAALAAgAAAAAAAAAAAAAAAgAAAAAAAAAAAABAAgAAAAAAAAAAAD//wgAAAACAAAAAAACAAgAAAAAAAAAAAADAAgAAAAAAAAAAAAFAAgAAAAAAAAAAAAEAAgAAAAAAAAAAAAGAAgAAAAAAAAAAAAHAAgAAAAAAAAAAAAIAAgAAAAAAAAAAAAJAAgAAAAAAAAAAAAXAAgAAAAAAAAAAAAYAAgAAAAAAAAAAAAcAAgAAAAAAAAAAAAdAAgAAAAAAAAAAAAeAAgAAAAAAAAAAAAfAAgAAAAAAAAAAAAgAAgAAAAAAAAAAAAhAAgAAAAAAAAAAAD//wcAAAAAAAAAAAD//wQAAAAAAAAAAAD//wMAAAAAAAAAAAD//wIAAAACAAAAAAD//wEAAAAAAAAAAAD//wUAAAAAAAAAAAAbAAYAAAAFAAAAAAAXAAcAAAAEAAAAAAAYAAcAAAAEAAAAAAD//wYAAAAAAAAAAABJAAAAAAACAAAAAABIAAAAAAACAAAAAABHAAAAAAACAAAAAABGAAAAAAACAAAAAABEAAAAAAACAAAAAABFAAAAAAACAAAAAABDAAAAAAACAAAAAABDAAEAAAAAAAAAAABCAAEAAAACAAAAAABBAAEAAAACAAAAAABAAAEAAAACAAAAAAA/AAEAAAACAAAAAAA+AAEAAAACAAAAAAA9AAEAAAACAAAAAAA6AAEAAAACAAAAAAA7AAEAAAACAAAAAAA8AAEAAAACAAAAAAA4AAEAAAACAAAAAAA5AAEAAAACAAAAAAA4AAIAAAACAAAAAAA5AAIAAAACAAAAAAA6AAIAAAACAAAAAAA7AAIAAAACAAAAAAA8AAIAAAACAAAAAAA9AAIAAAACAAAAAAA+AAIAAAACAAAAAAA/AAIAAAACAAAAAABAAAIAAAAAAAAAAABBAAIAAAAAAAAAAABCAAIAAAAAAAAAAABDAAIAAAAAAAAAAABEAAEAAAAAAAAAAABFAAEAAAACAAAAAABGAAEAAAACAAAAAABHAAEAAAACAAAAAABIAAEAAAACAAAAAABJAAEAAAACAAAAAAA4AAMAAAAAAAAAAAA4AAQAAAAAAAAAAAA4AAUAAAAAAAAAAAA4AAYAAAAAAAAAAAA4AAcAAAAAAAAAAAA4AAgAAAAAAAAAAAA5AAgAAAAAAAAAAAA5AAcAAAAAAAAAAAA5AAYAAAAAAAAAAAA5AAUAAAAAAAAAAAA5AAQAAAAAAAAAAAA5AAMAAAAAAAAAAAA6AAMAAAAAAAAAAAA6AAQAAAAAAAAAAAA6AAUAAAAAAAAAAAA6AAYAAAAAAAAAAAA6AAcAAAAAAAAAAAA7AAcAAAAAAAAAAAA7AAgAAAAAAAAAAAA6AAgAAAAAAAAAAAA7AAYAAAAAAAAAAAA7AAUAAAAAAAAAAAA7AAQAAAAAAAAAAAA7AAMAAAAAAAAAAAA8AAMAAAAAAAAAAAA8AAQAAAAAAAAAAAA8AAUAAAAAAAAAAAA8AAYAAAAAAAAAAAA8AAcAAAAAAAAAAAA8AAgAAAAAAAAAAAA9AAcAAAAAAAAAAAA9AAYAAAAAAAAAAAA9AAUAAAAAAAAAAAA9AAQAAAAAAAAAAAA9AAMAAAAAAAAAAAA+AAMAAAAAAAAAAAA+AAQAAAAAAAAAAAA+AAUAAAAAAAAAAAA+AAYAAAAAAAAAAAA9AAgAAAAAAAAAAAA+AAcAAAAAAAAAAAA+AAgAAAAAAAAAAAA/AAgAAAAAAAAAAAA/AAcAAAAAAAAAAAA/AAYAAAAAAAAAAABAAAUAAAAAAAAAAABAAAQAAAAAAAAAAABAAAMAAAAAAAAAAAA/AAMAAAAAAAAAAAA/AAQAAAAAAAAAAAA/AAUAAAAAAAAAAABAAAYAAAAAAAAAAABBAAYAAAAAAAAAAABAAAcAAAAAAAAAAABAAAgAAAAAAAAAAABBAAgAAAAAAAAAAABCAAgAAAAAAAAAAABCAAcAAAAAAAAAAABCAAYAAAAAAAAAAABCAAUAAAAAAAAAAABCAAQAAAAAAAAAAABCAAMAAAAAAAAAAABBAAMAAAAAAAAAAABBAAQAAAAAAAAAAABBAAUAAAAAAAAAAABBAAcAAAAAAAAAAABDAAgAAAAAAAAAAABDAAcAAAAAAAAAAABDAAYAAAAAAAAAAABDAAUAAAAAAAAAAABDAAQAAAAAAAAAAABDAAMAAAAAAAAAAABEAAIAAAAAAAAAAABEAAMAAAAAAAAAAABEAAQAAAAAAAAAAABEAAUAAAAAAAAAAABEAAYAAAAAAAAAAABEAAcAAAAAAAAAAABEAAgAAAAAAAAAAABFAAgAAAAAAAAAAABGAAgAAAAAAAAAAABHAAcAAAAAAAAAAABHAAYAAAAAAAAAAABHAAUAAAAAAAAAAABHAAQAAAAAAAAAAABHAAMAAAAAAAAAAABHAAIAAAAAAAAAAABGAAIAAAAAAAAAAABFAAIAAAAAAAAAAABFAAUAAAAAAAAAAABGAAQAAAAAAAAAAABGAAMAAAAAAAAAAABFAAMAAAAAAAAAAABFAAQAAAAAAAAAAABGAAUAAAAAAAAAAABGAAYAAAAAAAAAAABFAAYAAAAAAAAAAABFAAcAAAAAAAAAAABGAAcAAAAAAAAAAABHAAgAAAAAAAAAAABIAAgAAAAAAAAAAABIAAcAAAAAAAAAAABIAAYAAAAAAAAAAABIAAUAAAAAAAAAAABIAAQAAAAAAAAAAABIAAMAAAAAAAAAAABIAAIAAAAAAAAAAABJAAIAAAAAAAAAAABJAAMAAAAAAAAAAABJAAQAAAAAAAAAAABJAAUAAAAAAAAAAABJAAYAAAAAAAAAAABJAAcAAAAAAAAAAABJAAgAAAAAAAAAAABKAAAAAAACAAAAAABKAAEAAAAAAAAAAABKAAIAAAAAAAAAAABKAAMAAAAAAAAAAABKAAQAAAAAAAAAAABKAAUAAAAAAAAAAABKAAYAAAAAAAAAAABLAAcAAAAAAAAAAABLAAgAAAAAAAAAAABKAAgAAAAAAAAAAABKAAcAAAAAAAAAAABLAAEAAAACAAAAAABLAAIAAAAAAAAAAABLAAMAAAAAAAAAAABLAAQAAAAAAAAAAABLAAUAAAAAAAAAAABLAAYAAAAAAAAAAABLAAAAAAACAAAAAAA=")
+
+[node name="Coins" type="Node2D" parent="."]
+
+[node name="Coin18" parent="Coins" instance=ExtResource("5_u7hr5")]
+position = Vector2(1593.0001, 306)
+scale = Vector2(0.52, 0.3999982)
+texture = ExtResource("7_074og")
+
+[node name="Coin19" parent="Coins" instance=ExtResource("5_u7hr5")]
+position = Vector2(1736.0001, -588)
+scale = Vector2(0.52, 0.3999982)
+texture = ExtResource("7_074og")
+
+[node name="Coin23" parent="Coins" instance=ExtResource("5_u7hr5")]
+position = Vector2(728.00006, -525)
+scale = Vector2(0.52, 0.3999982)
+texture = ExtResource("7_074og")
+
+[node name="Coin21" parent="Coins" instance=ExtResource("5_u7hr5")]
+position = Vector2(3066, 585)
+scale = Vector2(0.52, 0.3999982)
+texture = ExtResource("7_074og")
+
+[node name="Coin26" parent="Coins" instance=ExtResource("5_u7hr5")]
+position = Vector2(4076.0002, 125.00006)
+scale = Vector2(0.52, 0.3999982)
+texture = ExtResource("7_074og")
+
+[node name="Coin22" parent="Coins" instance=ExtResource("5_u7hr5")]
+position = Vector2(3067.0002, -609)
+scale = Vector2(0.52, 0.3999982)
+texture = ExtResource("7_074og")
+
+[node name="SpecialCoins" type="Node2D" parent="."]
+
+[node name="Platforms" type="Node2D" parent="."]
+position = Vector2(1920, -64)
+
+[node name="Platform4" parent="Platforms" instance=ExtResource("4_gd51l")]
+position = Vector2(-1472, 0)
+width = 2
+one_way = true
+fall_time = 2.0
+
+[node name="Platform6" parent="Platforms" instance=ExtResource("4_gd51l")]
+position = Vector2(-660, -206)
+width = 2
+one_way = true
+fall_time = 2.0
+
+[node name="Platform8" parent="Platforms" instance=ExtResource("4_gd51l")]
+position = Vector2(269, 17)
+width = 2
+one_way = true
+fall_time = 2.0
+
+[node name="Platform2" parent="Platforms" instance=ExtResource("4_gd51l")]
+position = Vector2(1162, -189)
+width = 2
+
+[node name="Platform14" parent="Platforms" instance=ExtResource("4_gd51l")]
+position = Vector2(3852, 678)
+width = 2
+
+[node name="Platform15" parent="Platforms" instance=ExtResource("4_gd51l")]
+position = Vector2(4572, 317)
+width = 2
+
+[node name="Platform16" parent="Platforms" instance=ExtResource("4_gd51l")]
+position = Vector2(3094, 259)
+width = 2
+
+[node name="Download1" type="Sprite2D" parent="."]
+position = Vector2(2254, 774.99994)
+scale = Vector2(1.0652653, 1.1322254)
+texture = ExtResource("17_yaehf")
+
+[node name="Download1" type="Sprite2D" parent="Download1"]
+position = Vector2(-1433.4457, 10.747391)
+scale = Vector2(1.5706128, 1.0962199)
+texture = ExtResource("17_yaehf")
+
+[node name="Download1" type="Sprite2D" parent="Download1/Download1"]
+position = Vector2(527.7566, 139.95413)
+scale = Vector2(0.37884304, 1.4234427)
+texture = ExtResource("17_yaehf")
+
+[node name="Download1" type="Sprite2D" parent="Download1/Download1/Download1"]
+position = Vector2(2331.7832, 32.828953)
+scale = Vector2(0.49563724, 0.6923436)
+texture = ExtResource("17_yaehf")
+
+[node name="Download3" type="Sprite2D" parent="Download1/Download1/Download1"]
+position = Vector2(4036.4468, -251.97972)
+scale = Vector2(0.73473114, 0.6389956)
+texture = ExtResource("17_yaehf")
+
+[node name="Download4" type="Sprite2D" parent="Download1/Download1/Download1"]
+position = Vector2(3500.971, -179.55734)
+rotation = -0.28196743
+scale = Vector2(0.7446441, 0.65995026)
+texture = ExtResource("17_yaehf")
+
+[node name="Download2" type="Sprite2D" parent="Download1/Download1/Download1"]
+position = Vector2(-2617.3396, -346.40237)
+scale = Vector2(0.26090777, 0.99679756)
+texture = ExtResource("17_yaehf")
+
+[node name="Flag" parent="Download1/Download1/Download1" instance=ExtResource("12_dkbog")]
+position = Vector2(4136.6284, -453.87482)
+scale = Vector2(1.5776613, 0.5660169)
+
+[node name="Download2" type="Sprite2D" parent="."]
+position = Vector2(2254, 774.99994)
+scale = Vector2(1.0652653, 1.1322254)
+texture = ExtResource("17_yaehf")
+
+[node name="Download1" type="Sprite2D" parent="Download2"]
+position = Vector2(-1433.4457, 10.747391)
+scale = Vector2(1.5706128, 1.0962199)
+texture = ExtResource("17_yaehf")
+
+[node name="Download1" type="Sprite2D" parent="Download2/Download1"]
+position = Vector2(527.7566, 139.95413)
+scale = Vector2(0.37884304, 1.4234427)
+texture = ExtResource("17_yaehf")
+
+[node name="Download1" type="Sprite2D" parent="Download2/Download1/Download1"]
+position = Vector2(2331.7832, 32.828953)
+scale = Vector2(0.49563724, 0.6923436)
+texture = ExtResource("17_yaehf")
+
+[node name="Download3" type="Sprite2D" parent="Download2/Download1/Download1"]
+position = Vector2(4036.4468, -251.97972)
+scale = Vector2(0.73473114, 0.6389956)
+texture = ExtResource("17_yaehf")
+
+[node name="Download3" type="Sprite2D" parent="Download2/Download1/Download1/Download3"]
+position = Vector2(8044.7227, -149.4281)
+scale = Vector2(3.6912024, 1.6947808)
+texture = ExtResource("17_yaehf")
+
+[node name="Download4" type="Sprite2D" parent="Download2/Download1/Download1"]
+position = Vector2(3500.971, -179.55734)
+rotation = -0.28196743
+scale = Vector2(0.7446441, 0.65995026)
+texture = ExtResource("17_yaehf")
+
+[node name="Download2" type="Sprite2D" parent="Download2/Download1/Download1"]
+position = Vector2(-2617.3396, -346.40237)
+scale = Vector2(0.26090777, 0.99679756)
+texture = ExtResource("17_yaehf")
+
+[node name="Download5" type="Sprite2D" parent="Download2/Download1/Download1"]
+position = Vector2(3099.3772, -64.642365)
+rotation = -0.065293975
+scale = Vector2(0.5246159, 0.5444307)
+skew = -0.40472937
+texture = ExtResource("17_yaehf")
+
+[node name="Download6" type="Sprite2D" parent="Download2/Download1/Download1"]
+position = Vector2(11938.164, -431.23416)
+scale = Vector2(2.1919723, 0.9619017)
+texture = ExtResource("17_yaehf")
+
+[node name="Flag" parent="Download2/Download1/Download1" instance=ExtResource("12_dkbog")]
+position = Vector2(4136.6284, -453.87482)
+scale = Vector2(1.5776613, 0.5660169)
+
+[node name="النهايةلوحة" type="Sprite2D" parent="Download2/Download1/Download1"]
+position = Vector2(12062.799, -939.51733)
+scale = Vector2(1.5776613, 0.5660169)
+texture = ExtResource("18_cegan")
+
+[node name="البيتالثلجي" type="Sprite2D" parent="Download2/Download1/Download1"]
+position = Vector2(12083.702, -663.8671)
+scale = Vector2(4.213572, 1.655201)
+texture = ExtResource("17_074og")
+
+[node name="Player" parent="." instance=ExtResource("2_7yl00")]
+position = Vector2(-71.000046, 56)
+scale = Vector2(0.8142541, 0.40872484)
+collision_layer = 1
+collision_mask = 7
+sprite_frames = ExtResource("9_qmofe")
+jump_velocity = 990.0
+double_jump = true
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position = Vector2(0, 9)
+scale = Vector2(-1.0853038, -1.2850204)
+zoom = Vector2(0.5, 0.5)
+limit_left = -152
+limit_top = -9999866
+limit_right = 9999963
+limit_bottom = 1163
+position_smoothing_enabled = true
+
+[node name="بطريق" type="Sprite2D" parent="Player"]
+position = Vector2(35.615448, -97.86534)
+scale = Vector2(0.572072, 1.0936662)
+texture = ExtResource("12_yaehf")
+
+[node name="HUD" parent="." instance=ExtResource("6_mp7wy")]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Enemy" parent="Enemies" instance=ExtResource("9_l6smt")]
+position = Vector2(1683, 831)
+
+[node name="MultiplayerCamera" type="Camera2D" parent="."]
+position = Vector2(0, 15)
+enabled = false
+zoom = Vector2(0.6, 0.6)
+limit_left = -112
+limit_bottom = 1080
+position_smoothing_enabled = true
+script = ExtResource("13_0d2mj")
